@@ -57,10 +57,11 @@ object SleepStageClassifier {
 
             val awakeCount = window.count { it == SleepStage.AWAKE }
             val deepCount = window.count { it == SleepStage.DEEP }
+            val requiredDeep = if (window.size >= 5) 4 else window.size
 
             smoothed[i] = when {
                 awakeCount >= 2 -> SleepStage.AWAKE
-                deepCount >= 4 && raw[i] == SleepStage.DEEP -> SleepStage.DEEP
+                deepCount >= requiredDeep && raw[i] == SleepStage.DEEP -> SleepStage.DEEP
                 else -> SleepStage.LIGHT
             }
         }
